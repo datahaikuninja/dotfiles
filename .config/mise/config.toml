@@ -55,6 +55,7 @@ terraform-docs = "0.20.0"
 kubectl = "1.33.0"
 helm = "3.17.3"
 argocd = "3.4.1"
+argo-rollouts = "1.11.0" # kubectl-argo-rollouts plugin
 istioctl = "1.24.2"
 go-jsonnet = "latest"
 k6 = "1.5.0"
