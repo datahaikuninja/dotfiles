@@ -116,6 +116,8 @@ GUI apps (download from vendor):
   - Karabiner-Elements     https://karabiner-elements.pqrs.org/
   - Slack                  https://slack.com/downloads/mac  (or: mas install 803453959)
   - Miro                   https://miro.com/apps/
+Claude Code: curl -fsSL https://claude.ai/install.sh | bash
+             then: herdr integration install claude (adds hooks to ~/.claude)
 Docker: colima start --cpus 4 --memory 8 --vz-rosetta
 Fonts: Berkeley Mono (paid; copy from backup into ~/Library/Fonts)
 Auth:  gh auth login / gcloud auth login / gcloud auth application-default login
