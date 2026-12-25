@@ -13,6 +13,7 @@ curl -fsSL https://raw.githubusercontent.com/datahaikuninja/dotfiles/main/bootst
    `~/.local/bin`, and runs `yadm clone`.
 2. `yadm bootstrap` (`.config/yadm/bootstrap`) runs the rest:
    - sparse-checkout so that `README.md`, `bootstrap.sh` and `docs/` stay out of `$HOME`
+   - creates an empty `~/.gitconfig` for machine-local git settings
    - stops if a stray SDK is newer than the Command Line Tools (its linker
      can't use it, so C builds like treesitter parsers fail)
    - Rosetta, mise + `mise install`, the gh-dash extension, git completion,
@@ -29,6 +30,7 @@ To try a branch: `curl ... | DOTFILES_BRANCH=<branch> bash`.
 | Path | Tool |
 |---|---|
 | `.zshrc` | zsh (zinit installs itself on first launch) |
+| `.config/git/config` | git (shared settings; see below) |
 | `.config/mise/config.toml` | mise global tools |
 | `.config/nvim/` | Neovim |
 | `.wezterm.lua` | WezTerm |
@@ -38,6 +40,17 @@ To try a branch: `curl ... | DOTFILES_BRANCH=<branch> bash`.
 | `Library/Application Support/lazygit/config.yml` | lazygit |
 | `.hammerspoon/init.lua` | Hammerspoon |
 | `.config/karabiner/assets/complex_modifications/` | Karabiner-Elements rules |
+
+## Git config
+
+`.config/git/config` holds the shared settings. Anything company-specific (work
+email, internal hosts, org names) and credentials go in `~/.gitconfig`, which is
+not tracked and takes precedence. To use a work email for one org's repos:
+
+```gitconfig
+[includeIf "gitdir:~/ghq/github.com/<org>/**"]
+	path = .gitconfig.work   # [user] email = ...
+```
 
 ## Daily use
 

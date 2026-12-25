@@ -1,0 +1,25 @@
+# Shared settings only. This file is public.
+# Company-specific settings and credentials go in ~/.gitconfig (untracked),
+# which git reads after this file, so it wins.
+[user]
+	name = datahaikuninja
+	email = jundai.takashina@gmail.com
+[ghq "https://github.com/datahaikuninja"]
+	root = ~/ghq/mine
+[core]
+	editor = nvim
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	light = false
+	line-numbers = true
+[diff]
+	tool = nvimdiff
+[merge]
+	tool = nvimdiff
+[difftool "nvimdiff"]
+	cmd = "nvim -R -d -c \"wincmd l\" \"$LOCAL\" \"$REMOTE\""
+[mergetool "nvimdiff"]
+	cmd = "nvim -d -c \"4wincmd w | wincmd J\" \"$LOCAL\" \"$BASE\" \"$REMOTE\" \"$MERGED\""
