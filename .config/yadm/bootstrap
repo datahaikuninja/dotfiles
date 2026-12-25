@@ -11,6 +11,11 @@ step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 step "sparse-checkout"
 yadm sparse-checkout set --no-cone '/*' '!/README.md' '!/bootstrap.sh' '!/docs/'
 
+step "local git config"
+# Without ~/.gitconfig, `git config --global` and gh write to the tracked
+# ~/.config/git/config instead.
+touch "$HOME/.gitconfig"
+
 step "Command Line Tools SDK"
 # A stray newer SDK (beta/restore leftover) gets picked by clang, but the older
 # ld can't parse its .tbd stubs, so every C build (treesitter, ruby) fails.
@@ -120,5 +125,7 @@ Docker: colima start --cpus 4 --memory 8 --vz-rosetta
 Fonts: Berkeley Mono (paid; copy from backup into ~/Library/Fonts)
 Auth:  gh auth login / gcloud auth login / gcloud auth application-default login
        gh auth login as datahaikuninja too (yadm push uses that account's token)
+       gh auth setup-git (writes the credential helper to ~/.gitconfig)
+Git:   add company-specific settings (work email, insteadOf) to ~/.gitconfig
 Then:  open a new WezTerm window and run `nvim` to sync plugins
 EOF
